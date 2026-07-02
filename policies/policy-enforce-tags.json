@@ -1,0 +1,21 @@
+{
+  "mode": "All",
+  "policyRule": {
+    "if": {
+      "field": "[concat('tags[', parameters('tagKey'), ']')]",
+      "exists": "false"
+    },
+    "then": {
+      "effect": "deny"
+    }
+  },
+  "parameters": {
+    "tagKey": {
+      "type": "String",
+      "metadata": {
+        "displayName": "Tag Key",
+        "description": "Name of the tag, such as 'environment' or 'owner'"
+      }
+    }
+  }
+}

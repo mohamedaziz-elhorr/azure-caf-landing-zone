@@ -1,0 +1,34 @@
+{
+  "mode": "All",
+  "policyRule": {
+    "if": {
+      "allOf": [
+        {
+          "field": "location",
+          "notIn": "[parameters('allowedLocations')]"
+        },
+        {
+          "field": "location",
+          "notEquals": "global"
+        }
+      ]
+    },
+    "then": {
+      "effect": "deny"
+    }
+  },
+  "parameters": {
+    "allowedLocations": {
+      "type": "Array",
+      "metadata": {
+        "description": "The list of locations that can be deployed to.",
+        "displayName": "Allowed locations",
+        "strongType": "location"
+      },
+      "defaultValue": [
+        "westeurope",
+        "northeurope"
+      ]
+    }
+  }
+}
